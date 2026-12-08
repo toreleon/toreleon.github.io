@@ -59,14 +59,14 @@ li + li { margin-top:8px; }
 <section aria-labelledby="work">
 <h2 id="work">Selected work</h2>
 <ul class="work-list">
-<li><a href="https://github.com/milind-soni/OpenMausBot">OpenMausBot</a> · <strong>Contributor</strong> <span class="stars">· 31.3k stars</span><br>
+<li><a href="https://github.com/milind-soni/OpenMausBot">OpenMausBot</a> · <strong>Contributor</strong> <span class="stars" data-repo="milind-soni/OpenMausBot">· 31.3k stars</span><br>
 Added Codex sign-in for local macOS live calls, with tool approvals kept in chat. Wrote tests for call cleanup and progress updates. <a class="evidence" href="https://github.com/milind-soni/OpenMausBot/pull/7940">Merged PR</a>.</li>
-<li><a href="https://github.com/opendev-to/opendev">OpenDev</a> · <strong>Core maintainer</strong> <span class="stars">· 856 stars</span><br>
+<li><a href="https://github.com/opendev-to/opendev">OpenDev</a> · <strong>Core maintainer</strong> <span class="stars" data-repo="opendev-to/opendev">· 856 stars</span><br>
 Proposed extensions to the terminal coding agent’s skill system, including conditional activation and scoped visibility. <a class="evidence" href="https://github.com/opendev-to/opendev/pull/67">Open PR</a>.</li>
-<li><a href="https://github.com/Cognitive-Stack/mcphub">MCPHub</a> · <strong>Project owner</strong> <span class="stars">· 84 stars</span><br>
+<li><a href="https://github.com/Cognitive-Stack/mcphub">MCPHub</a> · <strong>Project owner</strong> <span class="stars" data-repo="Cognitive-Stack/mcphub">· 84 stars</span><br>
 Built CLI commands and tests for configuring MCP servers. <a class="evidence" href="https://github.com/Cognitive-Stack/mcphub/commit/4f5571c91d8bc31a202da54b802aa48ca5c5c4d2">Merged changes</a>.</li>
 </ul>
-<p class="small" style="margin-top:10px">GitHub star counts checked 8 Dec 2026.</p>
+<p id="star-snapshot" class="small" style="margin-top:10px">Saved GitHub star counts from 8 Dec 2026.</p>
 </section>
 <section aria-labelledby="experience">
 <h2 id="experience">Experience</h2>
@@ -86,4 +86,36 @@ Built CLI commands and tests for configuring MCP servers. <a class="evidence" hr
 <p class="small">Open to working remotely from Vietnam with international teams.</p>
 </section>
 </main>
+<script type="module">
+const starLabels = Array.from(document.querySelectorAll(".stars[data-repo]"));
+const snapshotNote = document.getElementById("star-snapshot");
+const formatStars = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+
+const refreshed = await Promise.all(starLabels.map(async (label) => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch("https://api.github.com/repos/" + label.dataset.repo, {
+      signal: controller.signal,
+      credentials: "omit"
+    });
+    if (!response.ok) return false;
+    const { stargazers_count: count } = await response.json();
+    if (!Number.isSafeInteger(count) || count < 0) return false;
+    label.textContent = "· " + formatStars.format(count) + (count === 1 ? " star" : " stars");
+    label.title = count.toLocaleString("en") + (count === 1 ? " GitHub star" : " GitHub stars");
+    return true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}));
+
+if (refreshed.every(Boolean)) {
+  snapshotNote.hidden = true;
+} else if (refreshed.some(Boolean)) {
+  snapshotNote.textContent = "Counts that couldn’t be refreshed are from 8 Dec 2026.";
+}
+</script>
 </body></html>
