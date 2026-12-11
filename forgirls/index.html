@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3ead6">
+<meta name="description" content="Một lời chào từ Thắng, phiên bản ngoài CV.">
+<title>Thắng, ngoài CV</title>
+<style>
+:root{color-scheme:light;--paper:#f3ead6;--ink:#24251f;--green:#183b34;--red:#972f26;--line:#9e927a;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1rem/1.65 var(--sans);background:repeating-linear-gradient(0deg,#4c381c09 0 1px,transparent 1px 5px),var(--paper)}
+.wrap{width:min(65rem,calc(100% - 4rem));margin-inline:auto}
+a{color:inherit;text-underline-offset:.23em}
+a:focus-visible,summary:focus-visible{outline:3px solid #bd4a38;outline-offset:5px}
+.skip{position:absolute;top:.7rem;left:1rem;background:white;color:var(--green);padding:.5rem;z-index:2}
+.skip:not(:focus){clip-path:inset(50%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--line);font-size:.875rem}
+.mark{display:grid;place-items:center;width:2.8rem;height:2.8rem;border:1px solid currentColor;border-radius:50%;color:var(--red);font:bold italic 1.3rem var(--serif)}
+nav{display:flex;align-items:center;gap:clamp(.8rem,4vw,2rem);flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(2rem,5.5vw,5rem);padding:clamp(3rem,8vw,6.7rem) 0 4rem}
+.kicker{color:var(--red);font-weight:700;font-size:.875rem;letter-spacing:.13em;text-transform:uppercase}
+h1,h2,figure,p{margin:0}
+h1{margin:.7rem 0 1.4rem;color:var(--green);font:400 clamp(3.1rem,8.1vw,7.05rem)/.99 var(--serif);letter-spacing:-.068em}
+h1 em{color:var(--red);font-weight:400;display:block}
+.intro{max-width:34ch;font-size:clamp(1.05rem,2vw,1.22rem)}
+.photo{border:1px solid #928267;padding:.65rem .65rem .85rem;background:#fff7e7;box-shadow:.5rem .55rem 0 #342d1c18;transform:rotate(3deg);position:relative;margin:.5rem .6rem .5rem 0}
+.photo::before{content:"";position:absolute;width:5.4rem;height:1.6rem;left:50%;top:-.7rem;transform:translateX(-50%) rotate(-8deg);background:#d5a957bd;z-index:1}
+.crop{aspect-ratio:5/4;overflow:hidden;background:#a4c7cf;position:relative}
+.crop img{position:absolute;height:205%;width:auto;max-width:none;left:50%;top:50%;transform:translate(-56%,-52%)}
+figcaption{padding:.6rem .25rem 0;font:italic 1.07rem var(--serif);color:#57463b}
+.notes{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:2rem 0 2.5rem}
+h2{font:400 clamp(1.9rem,4.7vw,3.8rem)/1.1 var(--serif);letter-spacing:-.035em}
+.notes h2{color:var(--green);margin:.45rem 0 .75rem}
+.notes p:not(.kicker){max-width:44ch}
+.talk{background:var(--green);color:var(--paper);border-radius:.3rem;margin:4rem 0 2.8rem;padding:clamp(1.4rem,5vw,3.4rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.talk .kicker{color:#ffba9c}
+.talk h2{margin:.55rem 0 .8rem}
+.talk p:not(.kicker){max-width:33ch}
+details{border-bottom:1px solid #eee3ca70;padding:.65rem 0}
+summary{cursor:pointer;min-height:2rem;font-weight:650}
+details p{color:#fce6d2;padding:.3rem 0 .3rem 1.05rem}
+.cta{display:inline-flex;align-items:center;min-height:2.8rem;margin-top:1.2rem;padding:.48rem 1rem;border-radius:2rem;background:#ffba9c;color:#30241b;text-decoration:none;font-weight:720}
+.cta:hover{background:#ffceb8}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding:1.25rem 0 2rem;font-size:.875rem}
+@media(max-width:690px){.wrap{width:calc(100% - 2rem)}.hero,.notes,.talk{grid-template-columns:minmax(0,1fr)}.hero{padding:2.8rem 0 2.5rem;gap:1.9rem}.photo{max-width:26rem;margin:0 .8rem .4rem .45rem}.talk{margin-top:2.2rem}.top{padding:.9rem 0}.notes{gap:1.6rem}}
+@media(prefers-reduced-motion:no-preference){.cta{transition:background .18s ease}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<div class="wrap">
+<header class="top">
+  <span class="mark" aria-hidden="true">T.</span>
+  <nav aria-label="Điều hướng">
+    <a href="#about">Về mình</a>
+    <a href="#hello">Bắt chuyện</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="kicker">Một tấm bưu thiếp từ Sài Gòn</p>
+      <h1 id="title">Mình là Thắng. <em>Ngoài CV.</em></h1>
+      <p class="intro">Mình làm phần mềm ở Sài Gòn. Còn trang này thì mình làm vì thấy gửi CV để làm quen hơi kỳ.</p>
+    </div>
+    <figure class="photo">
+      <div class="crop"><img src="/assets/thang-by-the-sea.jpeg" alt="Thắng đứng bên bờ biển" width="1086" height="724"></div>
+      <figcaption>Một tấm ảnh bên biển.</figcaption>
+    </figure>
+  </section>
+  <section class="notes" id="about" aria-label="Vài điều về Thắng">
+    <div>
+      <p class="kicker">Về mình</p>
+      <h2>Hay hỏi “tại sao?”</h2>
+      <p>Mình học khoa học máy tính, nhưng cũng thích đem những gì mình biết sang một lĩnh vực mới để xem chúng còn hữu ích không. Dạo này mình đang tìm hiểu thêm về robot.</p>
+    </div>
+    <div>
+      <p class="kicker">Về bạn</p>
+      <h2>Kể mình nghe đi.</h2>
+      <p>Mình muốn nghe về một thứ bạn mê đến mức có thể kể cả buổi, nhất là nếu đó là thứ mình chẳng biết gì.</p>
+    </div>
+  </section>
+  <section class="talk" id="hello" aria-labelledby="talk-title">
+    <div>
+      <p class="kicker">Lời chào đầu tiên</p>
+      <h2 id="talk-title">Bắt đầu từ chuyện nhỏ.</h2>
+      <p>Nếu chưa biết nhắn gì, chọn một câu bên cạnh hoặc cứ nói “chào Thắng” cũng được.</p>
+      <a class="cta" href="https://x.com/Tore0512k">Chào mình trên X</a>
+    </div>
+    <div>
+      <details open><summary>Một chỗ ở Sài Gòn</summary><p>Nếu chỉ có một buổi chiều để dẫn mình đi đâu đó, bạn sẽ chọn chỗ nào?</p></details>
+      <details><summary>Một sở thích khó đoán</summary><p>Có thứ gì bạn thích mà người mới gặp bạn sẽ không đoán được?</p></details>
+      <details><summary>Một niềm vui gần đây</summary><p>Có chuyện nhỏ nào gần đây làm bạn vui hơn bạn tưởng không?</p></details>
+    </div>
+  </section>
+</main>
+<footer><span>Thắng · Sài Gòn</span><a href="/">Portfolio công việc</a></footer>
+</div>
+</body>
+</html>
